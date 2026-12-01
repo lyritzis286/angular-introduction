@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DadJoke, ChuckNorrisJoke } from '../interfaces/joke.interface';
 
@@ -8,6 +8,9 @@ const CHUCK_NORRIS_JOKE = 'https://api.chucknorris.io/jokes/random';
 @Service()
 export class JokeService {
   http: HttpClient = inject(HttpClient);
+
+  // With Signal
+  dadJoke = signal<string | undefined>('');
 
   getDadJoke() {
     return this.http.get<DadJoke>(DAD_JOKE, {
