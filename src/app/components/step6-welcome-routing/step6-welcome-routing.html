@@ -1,3 +1,9 @@
-<h4>Welcome To Angular Introduction</h4>
+@if (user()) {
+  <h4>Welcome {{ user()?.username }} To Angular Introduction</h4>
 
-<p>Coding Factory</p>
+  <p>Coding Factory</p>
+} @else {
+  <h4>Welcome To Angular Introduction</h4>
+
+  <p>Coding Factory</p>
+}
