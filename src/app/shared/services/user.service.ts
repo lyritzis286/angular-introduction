@@ -39,25 +39,23 @@ export class UserService {
     );
   }
 
+  logoutUser() {
+    this.user.set(null);
+    localStorage.removeItem('access_token');
+    this.router.navigate(['user-login-example']);
+  }
+
   checkUserLogin(token: string) {
     const access_token = token;
     localStorage.setItem('access_token', access_token);
 
     const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
-
     this.user.set({
       username: decodedTokenSubject.username,
       email: decodedTokenSubject.email,
       roles: decodedTokenSubject.roles,
     });
-
-    // console.log(decodedTokenSubject);
+    console.log(decodedTokenSubject);
     this.router.navigate(['welcome']);
-  }
-
-  logoutUser() {
-    this.user.set(null);
-    localStorage.removeItem('access_token');
-    this.router.navigate(['user-login-example']);
   }
 }
