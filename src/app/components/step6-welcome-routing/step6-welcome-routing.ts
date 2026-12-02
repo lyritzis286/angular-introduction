@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
-
+import { GoogleService } from '../../shared/services/google.service';
 @Component({
   imports: [],
   selector: 'app-step6-welcome-routing',
@@ -9,5 +9,7 @@ import { UserService } from '../../shared/services/user.service';
 })
 export class Step6WelcomeRouting {
   userService = inject(UserService);
+  googleService = inject(GoogleService);
   user = this.userService.user;
+  googleUser = this.googleService.googleUser;
 }

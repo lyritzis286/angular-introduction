@@ -1,5 +1,5 @@
-@if (user()) {
-  <h4>Welcome {{ user()?.username }} To Angular Introduction</h4>
+@if (user() || googleUser()) {
+  <h4>Welcome {{ user()?.username || googleUser()?.name }} To Angular Introduction</h4>
 
   <p>Coding Factory</p>
 } @else {
