@@ -18,6 +18,7 @@ import { authGuardGuard } from './shared/guards/auth.guard-guard';
 import { GoogleService } from './shared/services/google.service';
 import { Step14GoogleLogin } from './components/step14-google-login/step14-google-login';
 import { Step15CreateUser } from './components/step15-create-user/step15-create-user';
+import { hasAdminRoleGuard } from './shared/guards/has-admin-role-guard';
 
 export const routes: Routes = [
   {
@@ -78,5 +79,6 @@ export const routes: Routes = [
   {
     path: 'create-user-example',
     component: Step15CreateUser,
+    canActivate: [hasAdminRoleGuard, authGuardGuard],
   },
 ];
