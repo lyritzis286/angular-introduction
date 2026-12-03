@@ -34,7 +34,7 @@ export class Step15CreateUser {
 
   registrationStatus: { success: boolean; message: string } = {
     success: true,
-    message: 'Not attempted yes.',
+    message: 'Not attempted yet.',
   };
 
   form = new FormGroup(
