@@ -1,11 +1,12 @@
 import { inject, Injectable, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ICredentials, ILoggedInUser } from '../interfaces/user.interface';
+import { ICredentials, ILoggedInUser, IRole, IUser } from '../interfaces/user.interface';
 import { environment } from '../../../environments/environment.development';
 import { jwtDecode } from 'jwt-decode';
 import { Router } from '@angular/router';
 
 const API_URL_AUTH = `${environment.apiUrl}/api/auth`;
+const API_URL_USER = `${environment.apiUrl}/api/users`;
 
 @Injectable({
   providedIn: 'root',
@@ -39,10 +40,12 @@ export class UserService {
     );
   }
 
-  logoutUser() {
-    this.user.set(null);
-    localStorage.removeItem('access_token');
-    this.router.navigate(['user-login-example']);
+  registerUser(user: IUser) {
+    return this.http.post<IUser>(`${API_URL_USER}`, user);
+  }
+
+  getUserByEmail(email: string) {
+    return this.http.get<IUser>(`${API_URL_USER}/email/${email}`);
   }
 
   checkUserLogin(token: string) {
@@ -50,13 +53,21 @@ export class UserService {
     localStorage.setItem('access_token', access_token);
 
     const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
+
     this.user.set({
       username: decodedTokenSubject.username,
       email: decodedTokenSubject.email,
       roles: decodedTokenSubject.roles,
     });
-    console.log(decodedTokenSubject);
+
+    // console.log(decodedTokenSubject);
     this.router.navigate(['welcome']);
+  }
+
+  logoutUser() {
+    this.user.set(null);
+    localStorage.removeItem('access_token');
+    this.router.navigate(['user-login-example']);
   }
 
   isTokenExpired() {
@@ -66,11 +77,23 @@ export class UserService {
 
     try {
       const decoded: any = jwtDecode(token);
+      console.log(decoded);
       const exp = decoded.exp;
       const now = Math.floor(Date.now() / 1000);
       return exp < now;
     } catch (e) {
       return true;
     }
+  }
+
+  hasAdminRole() {
+    const userRoles: IRole[] | undefined = this.user()?.roles;
+    const hasPermision = userRoles?.some((r: IRole) => r.role === 'ADMIN' && r.active);
+
+    if (this.user() && hasPermision) {
+      return true;
+    }
+
+    return false;
   }
 }
