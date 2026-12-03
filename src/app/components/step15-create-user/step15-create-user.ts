@@ -114,7 +114,7 @@ export class Step15CreateUser {
           this.form.get('email')?.setErrors({ dublicateEmail: true });
         },
         error: (response) => {
-          console.log('OK EMAIL do not exist', response);
+          console.log('OK EMAIL does not exist', response);
           this.form.get('email')?.setErrors(null);
         },
       });
