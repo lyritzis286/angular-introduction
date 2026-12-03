@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormArray,
@@ -15,6 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ThisReceiver } from '@angular/compiler';
 import { IUser } from '../../shared/interfaces/user.interface';
 import { UserService } from '../../shared/services/user.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [
@@ -32,10 +33,7 @@ import { UserService } from '../../shared/services/user.service';
 export class Step15CreateUser {
   userService = inject(UserService);
 
-  registrationStatus: { success: boolean; message: string } = {
-    success: true,
-    message: 'Not attempted yet.',
-  };
+  registrationStatus = signal<{ success: boolean; message: string } | null>(null);
 
   form = new FormGroup(
     {
@@ -96,11 +94,12 @@ export class Step15CreateUser {
       next: (response) => {
         this.form.reset();
         console.log(response);
-        this.registrationStatus = { success: true, message: 'User registered' };
+        this.registrationStatus.set({ success: true, message: 'User registered' });
       },
-      error: (error) => {
+      error: (error: HttpErrorResponse) => {
         console.log('Error in create', error);
-        this.registrationStatus = { success: false, message: error.message };
+        const friendlyMessage = error.error?.message ?? 'Something went wrong. Please try again.';
+        this.registrationStatus.set({ success: false, message: friendlyMessage });
       },
     });
   }
